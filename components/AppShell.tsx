@@ -8,18 +8,23 @@ import { useLanguage } from "@/lib/LanguageContext";
 
 const themeStorageKey = "ruang-matematika-theme";
 const themeChangeEvent = "ruang-matematika-theme-change";
+const systemThemeQuery = "(prefers-color-scheme: dark)";
 
 function getStoredTheme(): "light" | "dark" {
   const savedTheme = window.localStorage.getItem(themeStorageKey);
-  return savedTheme === "dark" ? "dark" : "light";
+  if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+  return window.matchMedia(systemThemeQuery).matches ? "dark" : "light";
 }
 
 function subscribeToTheme(callback: () => void) {
+  const systemTheme = window.matchMedia(systemThemeQuery);
   window.addEventListener(themeChangeEvent, callback);
   window.addEventListener("storage", callback);
+  systemTheme.addEventListener("change", callback);
   return () => {
     window.removeEventListener(themeChangeEvent, callback);
     window.removeEventListener("storage", callback);
+    systemTheme.removeEventListener("change", callback);
   };
 }
 

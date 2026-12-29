@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CurriculumChapter } from "@/data/curriculum";
 import type { Subchapter } from "@/data/types";
 import { useLanguage } from "@/lib/LanguageContext";
 import { MathRenderer } from "./MathRenderer";
@@ -9,7 +10,7 @@ import { PracticeEngine } from "./PracticeEngine";
 const ui = {
   id: {
     home: "Peta materi",
-    chapter: "Bab 1",
+    chapter: "Bab",
     vocabulary: "Padanan istilah",
     concept: "Gagasan utama",
     remember: "Rumus dan aturan yang perlu diingat",
@@ -21,7 +22,7 @@ const ui = {
   },
   en: {
     home: "Course map",
-    chapter: "Chapter 1",
+    chapter: "Chapter",
     vocabulary: "Key terms",
     concept: "Core ideas",
     remember: "Formulas and rules to remember",
@@ -33,7 +34,13 @@ const ui = {
   },
 } as const;
 
-export function SubchapterView({ subchapter }: { subchapter: Subchapter }) {
+export function SubchapterView({
+  chapter,
+  subchapter,
+}: {
+  chapter: CurriculumChapter;
+  subchapter: Subchapter;
+}) {
   const { lang } = useLanguage();
   const copy = ui[lang];
 
@@ -42,7 +49,7 @@ export function SubchapterView({ subchapter }: { subchapter: Subchapter }) {
       <nav className="breadcrumb" aria-label={lang === "id" ? "Jejak halaman" : "Breadcrumb"}>
         <Link href="/">{copy.home}</Link>
         <span aria-hidden="true">/</span>
-        <span>{copy.chapter}</span>
+        <span>{copy.chapter} {chapter.number}</span>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{subchapter.number}</span>
       </nav>

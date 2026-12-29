@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubchapterView } from "@/components/SubchapterView";
+import { curriculum } from "@/data/curriculum";
 import { chapterOne } from "@/data/chapters/chapter-01";
 import { chapterTwo } from "@/data/chapters/chapter-02";
 
@@ -48,9 +49,10 @@ export default async function SubchapterPage({
   params: Promise<{ chapterSlug: string; subchapterSlug: string }>;
 }) {
   const { chapterSlug, subchapterSlug } = await params;
+  const chapter = curriculum.find((item) => item.slug === chapterSlug);
   const subchapter = findSubchapter(chapterSlug, subchapterSlug);
 
-  if (!subchapter) notFound();
+  if (!chapter || !subchapter) notFound();
 
-  return <SubchapterView subchapter={subchapter} />;
+  return <SubchapterView chapter={chapter} subchapter={subchapter} />;
 }
