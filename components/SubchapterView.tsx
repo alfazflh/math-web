@@ -1,16 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { curriculum } from "@/data/curriculum";
 import type { CurriculumChapter } from "@/data/curriculum";
 import type { Subchapter } from "@/data/types";
 import { useLanguage } from "@/lib/LanguageContext";
 import { MathRenderer } from "./MathRenderer";
 import { PracticeEngine } from "./PracticeEngine";
 
+const navigableSubchapters = curriculum.flatMap((chapter) =>
+  chapter.sections.flatMap((section) =>
+    section.slug
+      ? [{
+          href: `/bab/${chapter.slug}/${section.slug}`,
+          number: section.number,
+          title: section.title,
+        }]
+      : [],
+  ),
+);
+
 const ui = {
   id: {
     home: "Peta materi",
     chapter: "Bab",
+    lessonNavigation: "Navigasi subbab",
+    previous: "Subbab sebelumnya",
+    next: "Subbab berikutnya",
     vocabulary: "Padanan istilah",
     concept: "Gagasan utama",
     remember: "Rumus dan aturan yang perlu diingat",
@@ -23,6 +39,9 @@ const ui = {
   en: {
     home: "Course map",
     chapter: "Chapter",
+    lessonNavigation: "Subchapter navigation",
+    previous: "Previous subchapter",
+    next: "Next subchapter",
     vocabulary: "Key terms",
     concept: "Core ideas",
     remember: "Formulas and rules to remember",
@@ -43,6 +62,11 @@ export function SubchapterView({
 }) {
   const { lang } = useLanguage();
   const copy = ui[lang];
+  const currentIndex = navigableSubchapters.findIndex(
+    ({ href }) => href === `/bab/${chapter.slug}/${subchapter.slug}`,
+  );
+  const previous = currentIndex > 0 ? navigableSubchapters[currentIndex - 1] : undefined;
+  const next = currentIndex >= 0 ? navigableSubchapters[currentIndex + 1] : undefined;
 
   return (
     <article className="lesson">
@@ -127,6 +151,24 @@ export function SubchapterView({
         </div>
         <PracticeEngine questions={subchapter.questions} />
       </section>
+      <nav className="lesson-pagination" aria-label={copy.lessonNavigation}>
+        {previous && (
+          <Link className="lesson-pagination-link" href={previous.href}>
+            <span className="lesson-pagination-direction">{copy.previous}</span>
+            <strong className="lesson-pagination-title">
+              {previous.number} · {previous.title[lang]}
+            </strong>
+          </Link>
+        )}
+        {next && (
+          <Link className="lesson-pagination-link lesson-pagination-next" href={next.href}>
+            <span className="lesson-pagination-direction">{copy.next}</span>
+            <strong className="lesson-pagination-title">
+              {next.number} · {next.title[lang]}
+            </strong>
+          </Link>
+        )}
+      </nav>
     </article>
   );
 }
