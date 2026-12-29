@@ -1,3 +1,33 @@
+# AGENTS.md: Engineering & Content Rules for Copilot
+
+## 1. Stack & Konvensi Next.js
+- Framework: **Next.js App Router** (TypeScript, Tailwind CSS).
+- Struktur folder: Gunakan root project (`app/`, `components/`, `lib/`, `data/`) tanpa folder `src/` (atau sesuaikan dengan struktur yang ada jika sudah memakai `src/`).
+- Next.js 16 Compatibility: Jangan gunakan `cookies()` atau `headers()` yang memicu error dynamic prerender; jaga agar semua halaman materi bersifat statis/client-interaktif sehingga `npm run build` selalu lolos tanpa hambatan.
+- Wajib install dan gunakan `katex` dan `react-katex` (beserta `katex/dist/katex.min.css`) untuk semua simbol dan persamaan matematika.
+
+## 2. Arsitektur Data Bilingual (`ID` & `EN`)
+- Semua konten bab, subbab, contoh soal, dan bank soal disimpan di `data/` dalam format TypeScript/JSON dengan skema bilingual eksplisit:
+  ```ts
+  export type BilingualText = {
+    en: string; // Teks asli bahasa Inggris + sintaks LaTeX (... atau \[...\])
+    id: string; // Terjemahan Bahasa Indonesia yang natural + sintaks LaTeX
+  };
+  ```
+- Buat `LanguageContext` (`lib/LanguageContext.tsx`) yang menyediakan hook `useLanguage()` (`lang: 'id' | 'en'`, `toggleLang()`).
+
+## 3. Aturan Pemrosesan 29 PDF + 2 Diagnostic Test
+- **JANGAN** memproses seluruh 31 PDF dalam satu langkah.
+- Saat diminta mengolah PDF dari folder `raw-pdfs/`, gunakan skrip Python (`pdfplumber` atau `pypdf`) untuk mengekstrak teks per bab, lalu susun kontennya secara mendalam (bukan sekadar menyalin teks PDF, melainkan memperjelas konsep, menambahkan terjemahan Indonesia yang mudah dipahami, dan membuat variasi soal acak minimal 10–15 soal per subbab).
+- Pastikan folder `raw-pdfs/` ditambahkan ke `.gitignore`.
+
+## 4. Kualitas Kode & UI
+- Pisahkan komponen secara modular:
+  - `components/MathRenderer.tsx`: Merender teks campuran markdown dan formula LaTeX (`$...$` dan `$$...$$`).
+  - `components/SubchapterView.tsx`: Menampilkan penjelasan detail dan contoh soal.
+  - `components/PracticeEngine.tsx`: Mengelola pengacakan soal, evaluasi jawaban (MCQ, Isian Singkat, Benar/Salah, Uraian), tampilan pembahasan detail, dan perhitungan skor langsung tanpa database.
+
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
