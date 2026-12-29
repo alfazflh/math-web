@@ -2,12 +2,29 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubchapterView } from "@/components/SubchapterView";
 import { chapterOne } from "@/data/chapters/chapter-01";
+import { chapterTwo } from "@/data/chapters/chapter-02";
+
+function findSubchapter(chapterSlug: string, subchapterSlug: string) {
+  const subchapters = chapterSlug === "fungsi"
+    ? chapterOne
+    : chapterSlug === "limit-dan-turunan"
+      ? chapterTwo
+      : undefined;
+
+  return subchapters?.find((item) => item.slug === subchapterSlug);
+}
 
 export function generateStaticParams() {
-  return chapterOne.map((subchapter) => ({
-    chapterSlug: "fungsi",
-    subchapterSlug: subchapter.slug,
-  }));
+  return [
+    ...chapterOne.map((subchapter) => ({
+      chapterSlug: "fungsi",
+      subchapterSlug: subchapter.slug,
+    })),
+    ...chapterTwo.map((subchapter) => ({
+      chapterSlug: "limit-dan-turunan",
+      subchapterSlug: subchapter.slug,
+    })),
+  ];
 }
 
 export async function generateMetadata({
@@ -16,9 +33,7 @@ export async function generateMetadata({
   params: Promise<{ chapterSlug: string; subchapterSlug: string }>;
 }): Promise<Metadata> {
   const { chapterSlug, subchapterSlug } = await params;
-  const subchapter = chapterSlug === "fungsi"
-    ? chapterOne.find((item) => item.slug === subchapterSlug)
-    : undefined;
+  const subchapter = findSubchapter(chapterSlug, subchapterSlug);
 
   return {
     title: subchapter
@@ -33,9 +48,7 @@ export default async function SubchapterPage({
   params: Promise<{ chapterSlug: string; subchapterSlug: string }>;
 }) {
   const { chapterSlug, subchapterSlug } = await params;
-  const subchapter = chapterSlug === "fungsi"
-    ? chapterOne.find((item) => item.slug === subchapterSlug)
-    : undefined;
+  const subchapter = findSubchapter(chapterSlug, subchapterSlug);
 
   if (!subchapter) notFound();
 

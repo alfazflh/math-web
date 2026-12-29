@@ -314,15 +314,39 @@ a {
 }
 
 .semester-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   min-height: 48px;
   padding: 8px 10px;
+  list-style: none;
   color: var(--accent-dark);
   font-size: 14px;
   font-weight: 700;
+  transition: background-color 140ms ease;
 }
 
-.semester-disclosure > summary::marker {
-  color: var(--accent);
+.semester-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.semester-disclosure > summary:hover {
+  background-color: var(--hover-surface);
+}
+
+.semester-disclosure > summary:active {
+  background-color: var(--pressed-surface);
+}
+
+.semester-arrow {
+  flex: 0 0 auto;
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform 180ms ease;
+}
+
+.semester-disclosure:not([open]) .semester-arrow {
+  transform: rotate(-90deg);
 }
 
 .semester-navigation {

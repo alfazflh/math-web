@@ -2,6 +2,7 @@
 
 ## 1. Arah Visual (*Editorial Academic / Clean Notebook*)
 Tampilan harus menyerupai buku catatan matematika modern yang bersih, tenang, dan fokus pada keterbacaan rumus—bukan landing page marketing yang penuh dekorasi berlebihan.
+**Dial:** ENERGY 1 / RHYTHM 2 / MOTION 2. Gerak dibatasi pada hover ringan dan rotasi panah disclosure agar perubahan buka/tutup terbaca; aturan `prefers-reduced-motion` tetap menonaktifkan transisi.
 
 ## 2. Palet Warna
 - **Background Utama:** Warm Off-White (`#FAF9F6`) untuk mengurangi kelelahan mata saat membaca rumus panjang.

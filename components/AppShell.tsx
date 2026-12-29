@@ -2,9 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { curriculumSemesters } from "@/data/curriculum";
 import { useLanguage } from "@/lib/LanguageContext";
+
+const themeStorageKey = "ruang-matematika-theme";
+const themeChangeEvent = "ruang-matematika-theme-change";
+
+function getStoredTheme(): "light" | "dark" {
+  const savedTheme = window.localStorage.getItem(themeStorageKey);
+  return savedTheme === "dark" ? "dark" : "light";
+}
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(themeChangeEvent, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(themeChangeEvent, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
 
 const interfaceText = {
   id: {
@@ -56,6 +73,7 @@ function ChapterNavigation({ onNavigate }: { onNavigate?: () => void }) {
         <details className="semester-disclosure semester-navigation" key={semester.number} open>
           <summary className="semester-summary">
             {copy.semester} {semester.number}
+            <span className="semester-arrow" aria-hidden="true">⌄</span>
           </summary>
           <div className="semester-chapters">
             {semester.chapters.map((chapter) => (
@@ -130,7 +148,7 @@ function ChapterNavigation({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { lang, toggleLang } = useLanguage();
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const theme = useSyncExternalStore(subscribeToTheme, getStoredTheme, () => "light");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const copy = interfaceText[lang];
@@ -186,7 +204,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="theme-toggle"
             type="button"
             aria-label={theme === "dark" ? copy.lightTheme : copy.darkTheme}
-            onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+            onClick={() => {
+              const nextTheme = theme === "light" ? "dark" : "light";
+              window.localStorage.setItem(themeStorageKey, nextTheme);
+              window.dispatchEvent(new Event(themeChangeEvent));
+            }}
           >
             <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
           </button>

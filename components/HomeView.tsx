@@ -67,6 +67,7 @@ export function HomeView() {
           <details className="semester-disclosure semester-course-map" key={semester.number} open>
             <summary className="semester-summary">
               {text.semester} {semester.number}
+              <span className="semester-arrow" aria-hidden="true">⌄</span>
             </summary>
             <ol className="map-list">
               {semester.chapters.map((chapter) => {
