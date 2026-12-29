@@ -14,6 +14,11 @@ export type CurriculumChapter = {
   sections: CurriculumSection[];
 };
 
+export type CurriculumSemester = {
+  number: number;
+  chapters: CurriculumChapter[];
+};
+
 const section = (
   number: string,
   en: string,
@@ -105,4 +110,8 @@ export const curriculum: CurriculumChapter[] = [
       section("7.2", "Trigonometric Integrals", "Integral Trigonometri"),
     ],
   },
+];
+
+export const curriculumSemesters: CurriculumSemester[] = [
+  { number: 1, chapters: curriculum },
 ];

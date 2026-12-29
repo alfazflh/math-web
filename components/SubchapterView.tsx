@@ -12,6 +12,7 @@ const ui = {
     chapter: "Bab 1",
     vocabulary: "Padanan istilah",
     concept: "Gagasan utama",
+    remember: "Rumus dan aturan yang perlu diingat",
     formulas: "Rumus dan notasi",
     examples: "Contoh soal terpandu",
     example: "Contoh",
@@ -23,6 +24,7 @@ const ui = {
     chapter: "Chapter 1",
     vocabulary: "Key terms",
     concept: "Core ideas",
+    remember: "Formulas and rules to remember",
     formulas: "Formulas and notation",
     examples: "Worked examples",
     example: "Example",
@@ -72,7 +74,13 @@ export function SubchapterView({ subchapter }: { subchapter: Subchapter }) {
       </section>
 
       <section className="formula-section">
-        <h2>{copy.formulas}</h2>
+        <h2>{copy.remember}</h2>
+        <ul className="formula-list">
+          {subchapter.mustKnow.map((item, index) => (
+            <li key={index}><MathRenderer text={item[lang]} /></li>
+          ))}
+        </ul>
+        <h3 className="formula-subheading">{copy.formulas}</h3>
         <ul className="formula-list">
           {subchapter.formulas.map((formula, index) => (
             <li key={index}><MathRenderer text={formula[lang]} /></li>

@@ -97,6 +97,28 @@ export const chapterOne: Subchapter[] = [
         "**Aturan piecewise memakai rumus berbeda pada bagian domain yang berbeda.** Periksa syarat sebelum memilih rumus dan pastikan apakah nilai batas disertakan. Notasi interval memakai kurung biasa untuk ujung yang tidak termasuk dan kurung siku untuk ujung yang termasuk. Fungsi genap memenuhi $f(-x)=f(x)$; fungsi ganjil memenuhi $f(-x)=-f(x)$.",
       ),
     ],
+    mustKnow: [
+      bi(
+        "Each input in the domain has exactly one output; different inputs may share an output.",
+        "Setiap input di domain memiliki tepat satu output; input yang berbeda boleh memiliki output yang sama.",
+      ),
+      bi(
+        "For a real-valued formula, an even root needs a radicand $\\ge0$ and every denominator must be $\\ne0$.",
+        "Untuk rumus bernilai real, radikan akar berderajat genap harus $\\ge0$ dan setiap penyebut harus $\\ne0$.",
+      ),
+      bi(
+        "Use the vertical-line test: every vertical line must meet a function's graph at most once.",
+        "Gunakan uji garis vertikal: setiap garis vertikal hanya boleh memotong grafik fungsi paling banyak satu kali.",
+      ),
+      bi(
+        "Square brackets include interval endpoints; parentheses exclude them.",
+        "Kurung siku memasukkan titik ujung interval; kurung biasa mengecualikannya.",
+      ),
+      bi(
+        "Keep $h\\ne0$ in a difference quotient. For symmetry, compare $f(-x)$ with $f(x)$ or $-f(x)$.",
+        "Pada hasil bagi selisih, syaratnya $h\\ne0$. Untuk memeriksa simetri, bandingkan $f(-x)$ dengan $f(x)$ atau $-f(x)$.",
+      ),
+    ],
     formulas: [
       bi("Function rule: each $x\\in D$ is paired with exactly one $f(x)$.", "Aturan fungsi: setiap $x\\in D$ dipasangkan dengan tepat satu $f(x)$."),
       bi("Graph: $\\{(x,f(x))\\mid x\\in D\\}$; range $=\\{f(x)\\mid x\\in D\\}$.", "Grafik: $\\{(x,f(x))\\mid x\\in D\\}$; range $=\\{f(x)\\mid x\\in D\\}$."),
@@ -221,6 +243,24 @@ export const chapterOne: Subchapter[] = [
         "Untuk mengenali keluarga fungsi, periksa operasi pembentuknya terlebih dahulu, lalu cek batasan domain dan titik-titik penting. Grafik adalah bukti, bukan pengganti rumus: beberapa titik plot tidak membuktikan keseluruhan bentuk, dan domain terbatas dapat menyembunyikan sebagian grafik standar.",
       ),
     ],
+    mustKnow: [
+      bi(
+        "Polynomials have domain $\\mathbb R$. A rational function excludes every zero of its original denominator, even after cancellation.",
+        "Polinom berdomain $\\mathbb R$. Fungsi rasional mengecualikan setiap nol penyebut awal, meskipun faktornya kemudian dicoret.",
+      ),
+      bi(
+        "An even root requires a nonnegative radicand; a denominator must be nonzero.",
+        "Akar berderajat genap mensyaratkan radikan nonnegatif; penyebut harus tidak nol.",
+      ),
+      bi(
+        "Sine and cosine have range $[-1,1]$ and period $2\\pi$.",
+        "Sinus dan kosinus memiliki range $[-1,1]$ dan periode $2\\pi$.",
+      ),
+      bi(
+        "For $a^x$, require $a>0$ and $a\\ne1$. It increases for $a>1$ and decreases for $0<a<1$.",
+        "Untuk $a^x$, syaratnya $a>0$ dan $a\\ne1$. Fungsi naik jika $a>1$ dan turun jika $0<a<1$.",
+      ),
+    ],
     formulas: [
       bi("Linear: $f(x)=mx+b$. Quadratic: $f(x)=ax^2+bx+c$, $a\\ne0$.", "Linear: $f(x)=mx+b$. Kuadrat: $f(x)=ax^2+bx+c$, $a\\ne0$."),
       bi("Power: $f(x)=x^p$. Reciprocal: $f(x)=x^{-1}=\\dfrac1x$, $x\\ne0$.", "Pangkat: $f(x)=x^p$. Kebalikan: $f(x)=x^{-1}=\\dfrac1x$, $x\\ne0$."),
@@ -337,6 +377,28 @@ export const chapterOne: Subchapter[] = [
       bi(
         "**Decompose a complicated formula by reversing its operations.** If $F(x)=(\\cos(x+2))^2$, the input is shifted first, cosine is applied next, and the result is squared last. Naming these simple stages helps avoid reversing the composition order.",
         "**Uraikan rumus rumit dengan membalik urutan operasinya.** Untuk $F(x)=(\\cos(x+2))^2$, input digeser lebih dahulu, lalu diterapkan kosinus, kemudian hasilnya dikuadratkan. Menamai tahapan sederhana membantu mencegah urutan komposisi terbalik.",
+      ),
+    ],
+    mustKnow: [
+      bi(
+        "For $c>0$, $f(x)+c$ shifts up. In $af(x)$, $|a|$ scales outputs and $a<0$ also reflects across the $x$-axis.",
+        "Untuk $c>0$, $f(x)+c$ bergeser ke atas. Pada $af(x)$, $|a|$ mengubah skala output dan $a<0$ juga mencerminkan grafik terhadap sumbu $x$.",
+      ),
+      bi(
+        "For $c>0$, $f(x-c)$ shifts right by $c$, while $f(x+c)$ shifts left by $c$.",
+        "Untuk $c>0$, $f(x-c)$ bergeser ke kanan sejauh $c$, sedangkan $f(x+c)$ bergeser ke kiri sejauh $c$.",
+      ),
+      bi(
+        "Use the intersection of domains for sums, differences, and products. For $f/g$, also require $g(x)\\ne0$.",
+        "Gunakan irisan domain untuk penjumlahan, pengurangan, dan perkalian. Untuk $f/g$, syaratkan juga $g(x)\\ne0$.",
+      ),
+      bi(
+        "For $(f\\circ g)(x)=f(g(x))$, apply $g$ first; require $x$ in the domain of $g$ and $g(x)$ in the domain of $f$.",
+        "Untuk $(f\\circ g)(x)=f(g(x))$, terapkan $g$ lebih dahulu; syaratnya $x$ berada di domain $g$ dan $g(x)$ berada di domain $f$.",
+      ),
+      bi(
+        "For $a\\ne0$, vertex form $y=a(x-h)^2+k$ has vertex $(h,k)$; the sign inside the parentheses can look reversed.",
+        "Untuk $a\\ne0$, bentuk puncak $y=a(x-h)^2+k$ memiliki titik puncak $(h,k)$; tanda di dalam kurung dapat terlihat berlawanan.",
       ),
     ],
     formulas: [

@@ -13,6 +13,9 @@ Tampilan harus menyerupai buku catatan matematika modern yang bersih, tenang, da
   - Salah: Crimson (`#B91C1C`) dengan latar lembut (`#FEF2F2`).
   - Catatan/Tips Konsep: Amber (`#B45309`) dengan latar (`#FFFBEB`).
 
+### Tema Gelap
+Tema terang tetap menjadi default. Tombol tema di header mengalihkan ke latar charcoal (`#111827`), surface gelap (`#1F2937`), teks terang (`#F9FAFB`), dan aksen biru muda (`#93C5FD`). Kontras dan state umpan balik tetap jelas agar hierarki editorial terasa sama di kedua tema.
+
 ## 3. Tipografi & Matematika
 - **Font Teks:** `Plus Jakarta Sans` atau `Inter` (ukuran dasar `16px`, `line-height: 1.75` untuk kenyamanan membaca penjelasan panjang).
 - **Font Angka & Kode:** `JetBrains Mono` (`tabular-nums` untuk skor, nomor soal, dan tabel nilai).
@@ -25,3 +28,8 @@ Tampilan harus menyerupai buku catatan matematika modern yang bersih, tenang, da
   1. Breadcrumb (Bab > Subbab) + Toggle Bahasa (`ID / EN`) di pojok kanan atas.
   2. Penjelasan Materi + Kotak Rumus + Contoh Soal (Accordion/Terbuka jelas).
   3. Garis pemisah tegas menuju bagian **Latihan Soal Subbab** dengan panel skor langsung (*Live Scoreboard*: Benar, Salah, Akurasi %) yang menempel (*sticky*) saat mengerjakan soal.
+
+## 5. Navigasi Semester dan Ikon Aplikasi
+- Bab dikelompokkan di dalam disclosure per semester supaya daftar materi tetap ringkas dan bisa dibuka dengan mouse maupun keyboard.
+- Semester disimpan sebagai data terstruktur agar materi semester berikutnya dapat ditambahkan tanpa membuat navigasi baru atau menampilkan bab placeholder.
+- Ikon tab memakai tanda `f(x)` dan aksen cobalt yang sudah ada pada wordmark, sehingga identitas tab selaras dengan header.

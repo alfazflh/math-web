@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { curriculum } from "@/data/curriculum";
+import { curriculumSemesters } from "@/data/curriculum";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const copy = {
@@ -11,6 +11,7 @@ const copy = {
     intro: "Materi disusun per bab dengan penjelasan, rumus, contoh terpandu, dan latihan yang bisa diulang tanpa akun atau database.",
     begin: "Buka Bab 1.1",
     map: "Peta materi",
+    semester: "Semester",
     available: "Materi tersedia",
     pending: "Materi sumber menunggu penyusunan",
     diagnostics: "Tes diagnostik",
@@ -25,6 +26,7 @@ const copy = {
     intro: "Lessons are organized by chapter with explanations, formulas, worked examples, and repeatable practice, with no account or database.",
     begin: "Open Chapter 1.1",
     map: "Course map",
+    semester: "Semester",
     available: "Lessons available",
     pending: "Source material awaiting preparation",
     diagnostics: "Diagnostic tests",
@@ -61,39 +63,46 @@ export function HomeView() {
           <p className="section-kicker">{text.chapters}</p>
           <h2 id="course-map-title">{text.map}</h2>
         </header>
-        <ol className="map-list">
-          {curriculum.map((chapter) => {
-            const available = chapter.sections.some((section) => section.available);
-            return (
-              <li className={available ? "map-chapter map-available" : "map-chapter"} key={chapter.slug}>
-                <div className="map-chapter-heading">
-                  <span className="map-chapter-number">{String(chapter.number).padStart(2, "0")}</span>
-                  <h3>{chapter.title[lang]}</h3>
-                  <span className="chapter-status">
-                    {available ? text.available : text.pending}
-                  </span>
-                </div>
-                <ul className="map-sections">
-                  {chapter.sections.map((section) => (
-                    <li key={section.number}>
-                      {section.available && section.slug ? (
-                        <Link href={`/bab/${chapter.slug}/${section.slug}`}>
-                          <span>{section.number}</span>
-                          {section.title[lang]}
-                        </Link>
-                      ) : (
-                        <span className="map-section-disabled">
-                          <span>{section.number}</span>
-                          {section.title[lang]}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ol>
+        {curriculumSemesters.map((semester) => (
+          <details className="semester-disclosure semester-course-map" key={semester.number} open>
+            <summary className="semester-summary">
+              {text.semester} {semester.number}
+            </summary>
+            <ol className="map-list">
+              {semester.chapters.map((chapter) => {
+                const available = chapter.sections.some((section) => section.available);
+                return (
+                  <li className={available ? "map-chapter map-available" : "map-chapter"} key={chapter.slug}>
+                    <div className="map-chapter-heading">
+                      <span className="map-chapter-number">{String(chapter.number).padStart(2, "0")}</span>
+                      <h3>{chapter.title[lang]}</h3>
+                      <span className="chapter-status">
+                        {available ? text.available : text.pending}
+                      </span>
+                    </div>
+                    <ul className="map-sections">
+                      {chapter.sections.map((section) => (
+                        <li key={section.number}>
+                          {section.available && section.slug ? (
+                            <Link href={`/bab/${chapter.slug}/${section.slug}`}>
+                              <span>{section.number}</span>
+                              {section.title[lang]}
+                            </Link>
+                          ) : (
+                            <span className="map-section-disabled">
+                              <span>{section.number}</span>
+                              {section.title[lang]}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ))}
       </section>
 
       <section className="diagnostic-map" aria-labelledby="diagnostic-title">

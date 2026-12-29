@@ -54,6 +54,7 @@ export type Subchapter = {
   summary: BilingualText;
   vocabulary: BilingualText[];
   concepts: BilingualText[];
+  mustKnow: BilingualText[];
   formulas: BilingualText[];
   examples: WorkedExample[];
   questions: PracticeQuestion[];
