@@ -61,12 +61,12 @@ export const curriculum: CurriculumChapter[] = [
     number: 3,
     title: { en: "Differentiation Rules", id: "Aturan Turunan" },
     sections: [
-      section("3.1", "Derivatives of Polynomials and Exponential Functions", "Turunan Polinom dan Fungsi Eksponensial"),
-      section("3.2", "The Product and Quotient Rules", "Aturan Perkalian dan Pembagian"),
-      section("3.3", "Derivatives of Trigonometric Functions", "Turunan Fungsi Trigonometri"),
-      section("3.4", "The Chain Rule", "Aturan Rantai"),
-      section("3.5", "Implicit Differentiation", "Turunan Implisit"),
-      section("3.6", "Derivatives of Logarithmic Functions", "Turunan Fungsi Logaritma"),
+      section("3.1", "Derivatives of Polynomials and Exponential Functions", "Turunan Polinom dan Fungsi Eksponensial", "derivatives-polynomials-exponentials"),
+      section("3.2", "The Product and Quotient Rules", "Aturan Perkalian dan Pembagian", "product-quotient-rules"),
+      section("3.3", "Derivatives of Trigonometric Functions", "Turunan Fungsi Trigonometri", "derivatives-trigonometric-functions"),
+      section("3.4", "The Chain Rule", "Aturan Rantai", "chain-rule"),
+      section("3.5", "Implicit Differentiation", "Turunan Implisit", "implicit-differentiation"),
+      section("3.6", "Derivatives of Logarithmic Functions", "Turunan Fungsi Logaritma", "derivatives-logarithmic-functions"),
     ],
   },
   {
@@ -74,10 +74,10 @@ export const curriculum: CurriculumChapter[] = [
     number: 4,
     title: { en: "Applications of Differentiation", id: "Aplikasi Turunan" },
     sections: [
-      section("4.1", "Maximum and Minimum Values", "Nilai Maksimum dan Minimum"),
-      section("4.2", "The Mean Value Theorem", "Teorema Nilai Rata-Rata"),
-      section("4.3", "How Derivatives Affect the Shape of a Graph", "Pengaruh Turunan terhadap Bentuk Grafik"),
-      section("4.4", "Indeterminate Forms and L'Hôpital's Rule", "Bentuk Tak Tentu dan Aturan L'Hôpital"),
+      section("4.1", "Maximum and Minimum Values", "Nilai Maksimum dan Minimum", "maximum-minimum-values"),
+      section("4.2", "The Mean Value Theorem", "Teorema Nilai Rata-Rata", "mean-value-theorem"),
+      section("4.3", "How Derivatives Affect the Shape of a Graph", "Pengaruh Turunan terhadap Bentuk Grafik", "derivative-graph-shape"),
+      section("4.4", "Indeterminate Forms and L'Hôpital's Rule", "Bentuk Tak Tentu dan Aturan L'Hôpital", "indeterminate-forms-lhopital"),
     ],
   },
   {
@@ -85,11 +85,11 @@ export const curriculum: CurriculumChapter[] = [
     number: 5,
     title: { en: "Integrals", id: "Integral" },
     sections: [
-      section("5.1", "Areas and Distance", "Luas dan Jarak"),
-      section("5.2", "The Definite Integral", "Integral Tentu"),
-      section("5.3", "The Fundamental Theorem of Calculus", "Teorema Fundamental Kalkulus"),
-      section("5.4", "Indefinite Integrals and the Total Change Theorem", "Integral Tak Tentu dan Teorema Perubahan Total"),
-      section("5.5", "The Substitution Rule", "Aturan Substitusi"),
+      section("5.1", "Areas and Distance", "Luas dan Jarak", "areas-distance"),
+      section("5.2", "The Definite Integral", "Integral Tentu", "definite-integral"),
+      section("5.3", "The Fundamental Theorem of Calculus", "Teorema Fundamental Kalkulus", "fundamental-theorem-calculus"),
+      section("5.4", "Indefinite Integrals and the Total Change Theorem", "Integral Tak Tentu dan Teorema Perubahan Total", "indefinite-integrals-total-change"),
+      section("5.5", "The Substitution Rule", "Aturan Substitusi", "substitution-rule"),
     ],
   },
   {
@@ -97,8 +97,8 @@ export const curriculum: CurriculumChapter[] = [
     number: 6,
     title: { en: "Applications of Integration", id: "Aplikasi Integral" },
     sections: [
-      section("6.1", "Areas Between Curves", "Luas Daerah di antara Kurva"),
-      section("6.2", "Volumes", "Volume"),
+      section("6.1", "Areas Between Curves", "Luas Daerah di antara Kurva", "areas-between-curves"),
+      section("6.2", "Volumes", "Volume", "volumes"),
     ],
   },
   {
@@ -106,8 +106,8 @@ export const curriculum: CurriculumChapter[] = [
     number: 7,
     title: { en: "Techniques of Integration", id: "Teknik Integrasi" },
     sections: [
-      section("7.1", "Integration by Parts", "Integrasi Parsial"),
-      section("7.2", "Trigonometric Integrals", "Integral Trigonometri"),
+      section("7.1", "Integration by Parts", "Integrasi Parsial", "integration-by-parts"),
+      section("7.2", "Trigonometric Integrals", "Integral Trigonometri", "trigonometric-integrals"),
     ],
   },
 ];

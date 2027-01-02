@@ -2,30 +2,36 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubchapterView } from "@/components/SubchapterView";
 import { curriculum } from "@/data/curriculum";
+import type { Subchapter } from "@/data/types";
 import { chapterOne } from "@/data/chapters/chapter-01";
 import { chapterTwo } from "@/data/chapters/chapter-02";
+import { chapterThree } from "@/data/chapters/chapter-03";
+import { chapterFour } from "@/data/chapters/chapter-04";
+import { chapterFive } from "@/data/chapters/chapter-05";
+import { chapterSix } from "@/data/chapters/chapter-06";
+import { chapterSeven } from "@/data/chapters/chapter-07";
+
+const chapterContent: Record<string, Subchapter[]> = {
+  fungsi: chapterOne,
+  "limit-dan-turunan": chapterTwo,
+  "aturan-turunan": chapterThree,
+  "aplikasi-turunan": chapterFour,
+  integral: chapterFive,
+  "aplikasi-integral": chapterSix,
+  "teknik-integrasi": chapterSeven,
+};
 
 function findSubchapter(chapterSlug: string, subchapterSlug: string) {
-  const subchapters = chapterSlug === "fungsi"
-    ? chapterOne
-    : chapterSlug === "limit-dan-turunan"
-      ? chapterTwo
-      : undefined;
-
-  return subchapters?.find((item) => item.slug === subchapterSlug);
+  return chapterContent[chapterSlug]?.find((item) => item.slug === subchapterSlug);
 }
 
 export function generateStaticParams() {
-  return [
-    ...chapterOne.map((subchapter) => ({
-      chapterSlug: "fungsi",
+  return Object.entries(chapterContent).flatMap(([chapterSlug, subchapters]) =>
+    subchapters.map((subchapter) => ({
+      chapterSlug,
       subchapterSlug: subchapter.slug,
     })),
-    ...chapterTwo.map((subchapter) => ({
-      chapterSlug: "limit-dan-turunan",
-      subchapterSlug: subchapter.slug,
-    })),
-  ];
+  );
 }
 
 export async function generateMetadata({
